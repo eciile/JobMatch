@@ -1,0 +1,95 @@
+name: jobmatch
+
+x-backend-common: &backend-common
+  build:
+    context: .
+    dockerfile: Dockerfile
+  image: jobmatch-backend:local
+  environment:
+    DATABASE_URL: sqlite:////app/data/jobmatch.db
+  volumes:
+    - data:/app/data
+
+services:
+  ollama:
+    image: ${OLLAMA_IMAGE:-ollama/ollama@sha256:7e8c7ba387b11b09dcce1eff1118b1ab433564ed263434a7730c209f2ee346f4}
+    restart: unless-stopped
+    volumes:
+      - models:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  model-init:
+    image: ${OLLAMA_IMAGE:-ollama/ollama:latest}
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["ollama"]
+    command:
+      - pull
+      - "${OLLAMA_MODEL:-qwen3:4b-instruct-2507-q4_K_M}"
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: "no"
+
+  migrate:
+    <<: *backend-common
+    command: ["python", "-m", "alembic", "upgrade", "head"]
+    restart: "no"
+    healthcheck:
+      disable: true
+
+  backend:
+    <<: *backend-common
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: sqlite:////app/data/jobmatch.db
+      LLM_PROVIDER: ollama
+      OLLAMA_HOST: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3:4b-instruct-2507-q4_K_M}
+      OLLAMA_TIMEOUT_SECONDS: ${OLLAMA_TIMEOUT_SECONDS:-300}
+      OLLAMA_TEMPERATURE: ${OLLAMA_TEMPERATURE:-0.0}
+      OLLAMA_NUM_CTX: ${OLLAMA_NUM_CTX:-8192}
+      OLLAMA_NUM_PREDICT: ${OLLAMA_NUM_PREDICT:-2048}
+      LLM_MAX_INPUT_CHARACTERS: ${LLM_MAX_INPUT_CHARACTERS:-8000}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      model-init:
+        condition: service_completed_successfully
+      ollama:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8001:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: /api
+    image: jobmatch-frontend:local
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+        restart: true
+    ports:
+      - "127.0.0.1:8080:80"
+
+volumes:
+  data:
+    name: jobmatch-data
+  models:
+    name: jobmatch-models
