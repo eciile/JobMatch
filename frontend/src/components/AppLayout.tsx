@@ -50,7 +50,7 @@ function AppLayout() {
       <aside className="sidebar">
         <div className="brand">
         <img
-        src="public/logoJM.png"
+        src="logoJM.png"
         alt="JobMatch"
         className="brand-mark"
         />

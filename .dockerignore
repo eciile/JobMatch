@@ -1,0 +1,22 @@
+# Exclude everything by default
+**
+
+# Backend runtime files
+!Dockerfile
+!requirements.txt
+!alembic.ini
+
+!app/
+!app/**
+
+!migrations/
+!migrations/**
+
+# Exclude generated Python files
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+
+# Exclude local environment files
+**/.env
+**/.env.*
