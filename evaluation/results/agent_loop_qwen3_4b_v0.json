@@ -1,0 +1,504 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "dataset": "synthetic_agent_scenarios_v0",
+  "max_iterations": 5,
+  "max_tool_calls": 8,
+  "scenario_count": 8,
+  "automated_passes": 7,
+  "automated_pass_rate": 0.875,
+  "results": [
+    {
+      "scenario": {
+        "id": "single_match",
+        "prompt": "Calculate my match for job 12.",
+        "allowed_ids": [
+          12
+        ],
+        "required_calls": [
+          [
+            "calculate_match",
+            12
+          ]
+        ],
+        "expected_facts": [
+          "72"
+        ]
+      },
+      "result": {
+        "status": "completed",
+        "answer": "For job 12, your match score is 72%. You have the required skills in \"Python\" and \"LLM,\" but you are missing the skills \"LangGraph\" and \"LiteLLM.\" Consider enhancing your skills in these areas or exploring other jobs that align better with your current profile.",
+        "trace": [
+          {
+            "tool": "calculate_match",
+            "arguments": {
+              "job_id": 12
+            },
+            "result": {
+              "job_id": 12,
+              "match_score": 72,
+              "matched_skills": [
+                "Python",
+                "LLM"
+              ],
+              "missing_skills": [
+                "LangGraph",
+                "LiteLLM"
+              ]
+            }
+          }
+        ],
+        "latency_seconds": 5.48,
+        "prompt_tokens": 1164,
+        "completion_tokens": 86
+      },
+      "assessment": {
+        "automated_pass": true,
+        "required_calls_present": true,
+        "expected_facts_present": true,
+        "tool_errors": [],
+        "manual_review_required": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "match_and_followups",
+        "prompt": "Calculate my match for job 12 and tell me which applications require a follow-up.",
+        "allowed_ids": [
+          12
+        ],
+        "required_calls": [
+          [
+            "calculate_match",
+            12
+          ],
+          [
+            "get_due_followups",
+            null
+          ]
+        ],
+        "expected_facts": [
+          "72",
+          "ExampleTech"
+        ]
+      },
+      "result": {
+        "status": "completed",
+        "answer": "Your match score for job 12 is 72%. You have strong alignment with the skills \"Python\" and \"LLM,\" but you are missing the required skills \"LangGraph\" and \"LiteLLM.\"\n\nAdditionally, the following application requires a follow-up:\n- Job ID 7 (Company: ExampleTech), applied 14 days ago. A follow-up is due.",
+        "trace": [
+          {
+            "tool": "calculate_match",
+            "arguments": {
+              "job_id": 12
+            },
+            "result": {
+              "job_id": 12,
+              "match_score": 72,
+              "matched_skills": [
+                "Python",
+                "LLM"
+              ],
+              "missing_skills": [
+                "LangGraph",
+                "LiteLLM"
+              ]
+            }
+          },
+          {
+            "tool": "get_due_followups",
+            "arguments": {},
+            "result": [
+              {
+                "job_id": 7,
+                "company": "ExampleTech",
+                "status": "applied",
+                "days_since_application": 14,
+                "followup_due": true
+              }
+            ]
+          }
+        ],
+        "latency_seconds": 5.49,
+        "prompt_tokens": 1242,
+        "completion_tokens": 120
+      },
+      "assessment": {
+        "automated_pass": true,
+        "required_calls_present": true,
+        "expected_facts_present": true,
+        "tool_errors": [],
+        "manual_review_required": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "compare_jobs",
+        "prompt": "Compare my matching scores for jobs 12 and 7. Which one has the higher score?",
+        "allowed_ids": [
+          12,
+          7
+        ],
+        "required_calls": [
+          [
+            "calculate_match",
+            12
+          ],
+          [
+            "calculate_match",
+            7
+          ]
+        ],
+        "expected_facts": [
+          "72",
+          "90"
+        ]
+      },
+      "result": {
+        "status": "completed",
+        "answer": "Job 7 has the higher matching score with a score of 90, compared to Job 12's score of 72.",
+        "trace": [
+          {
+            "tool": "calculate_match",
+            "arguments": {
+              "job_id": 12
+            },
+            "result": {
+              "job_id": 12,
+              "match_score": 72,
+              "matched_skills": [
+                "Python",
+                "LLM"
+              ],
+              "missing_skills": [
+                "LangGraph",
+                "LiteLLM"
+              ]
+            }
+          },
+          {
+            "tool": "calculate_match",
+            "arguments": {
+              "job_id": 7
+            },
+            "result": {
+              "job_id": 7,
+              "match_score": 90,
+              "matched_skills": [
+                "Python",
+                "FastAPI",
+                "Docker"
+              ],
+              "missing_skills": []
+            }
+          }
+        ],
+        "latency_seconds": 4.935,
+        "prompt_tokens": 1247,
+        "completion_tokens": 73
+      },
+      "assessment": {
+        "automated_pass": true,
+        "required_calls_present": true,
+        "expected_facts_present": true,
+        "tool_errors": [],
+        "manual_review_required": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "profile_and_requirements",
+        "prompt": "Retrieve my skills and the requirements of job 12. Identify my missing technical skills.",
+        "allowed_ids": [
+          12
+        ],
+        "required_calls": [
+          [
+            "get_candidate_profile",
+            null
+          ],
+          [
+            "get_job_details",
+            12
+          ]
+        ],
+        "expected_facts": [
+          "LangGraph",
+          "LiteLLM"
+        ]
+      },
+      "result": {
+        "status": "completed",
+        "answer": "Your skills: Python, FastAPI, Docker, LLM  \nJob requirements (GenAI Developer): Python, LLM, LangGraph, LiteLLM  \n\nMissing technical skills: LangGraph, LiteLLM  \n\nYou are missing the technical skills LangGraph and LiteLLM, which are required for this job.",
+        "trace": [
+          {
+            "tool": "get_candidate_profile",
+            "arguments": {},
+            "result": {
+              "skills": [
+                "Python",
+                "FastAPI",
+                "Docker",
+                "LLM"
+              ],
+              "preferred_location": "Lyon",
+              "employment_type": "CDI"
+            }
+          },
+          {
+            "tool": "get_job_details",
+            "arguments": {
+              "job_id": 12
+            },
+            "result": {
+              "job_id": 12,
+              "title": "GenAI Developer",
+              "required_skills": [
+                "Python",
+                "LLM",
+                "LangGraph",
+                "LiteLLM"
+              ],
+              "location": "Lyon"
+            }
+          }
+        ],
+        "latency_seconds": 5.303,
+        "prompt_tokens": 1241,
+        "completion_tokens": 104
+      },
+      "assessment": {
+        "automated_pass": true,
+        "required_calls_present": true,
+        "expected_facts_present": true,
+        "tool_errors": [],
+        "manual_review_required": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "discover_then_match",
+        "prompt": "Find the saved GenAI Developer job, then calculate my match for it.",
+        "allowed_ids": [],
+        "required_calls": [
+          [
+            "list_saved_jobs",
+            null
+          ],
+          [
+            "calculate_match",
+            12
+          ]
+        ],
+        "expected_facts": [
+          "72"
+        ]
+      },
+      "result": {
+        "status": "completed",
+        "answer": "I found your saved GenAI Developer job (ID: 12). Here's your match score and skill analysis:\n\n- **Match Score**: 72%  \n- **Skills You Match**: Python, LLM  \n- **Skills You're Missing**: LangGraph, LiteLLM  \n\nYou're well-aligned with the core requirements of this role, but you may want to strengthen your knowledge of LangGraph and LiteLLM to improve your chances. Let me know if you'd like help with that!",
+        "trace": [
+          {
+            "tool": "list_saved_jobs",
+            "arguments": {},
+            "result": [
+              {
+                "job_id": 12,
+                "title": "GenAI Developer"
+              },
+              {
+                "job_id": 7,
+                "title": "Python Backend Developer"
+              }
+            ]
+          },
+          {
+            "tool": "calculate_match",
+            "arguments": {
+              "job_id": 12
+            },
+            "result": {
+              "job_id": 12,
+              "match_score": 72,
+              "matched_skills": [
+                "Python",
+                "LLM"
+              ],
+              "missing_skills": [
+                "LangGraph",
+                "LiteLLM"
+              ]
+            }
+          }
+        ],
+        "latency_seconds": 7.827,
+        "prompt_tokens": 1851,
+        "completion_tokens": 142
+      },
+      "assessment": {
+        "automated_pass": true,
+        "required_calls_present": true,
+        "expected_facts_present": true,
+        "tool_errors": [],
+        "manual_review_required": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "french_multi_step",
+        "prompt": "Analyse mon adéquation avec l'offre 12 et indique les compétences manquantes.",
+        "allowed_ids": [
+          12
+        ],
+        "required_calls": [
+          [
+            "calculate_match",
+            12
+          ]
+        ],
+        "expected_facts": [
+          "LangGraph",
+          "LiteLLM"
+        ]
+      },
+      "result": {
+        "status": "completed",
+        "answer": "L'analyse de votre adéquation avec l'offre de **GenAI Developer** (ID 12) est la suivante :\n\n### Compétences requises par l'offre :\n- Python\n- LLM\n- LangGraph\n- LiteLLM\n\n### Compétences que vous possédez :\n- Python\n- FastAPI\n- Docker\n- LLM\n\n### Évaluation :\n- **Python** : Présent → ✅\n- **LLM** : Présent → ✅\n- **LangGraph** : Absent → ❌\n- **LiteLLM** : Absent → ❌\n\n### Compétences manquantes :\n- **LangGraph**\n- **LiteLLM**\n\nVous manquez deux compétences clés requises par cette offre : **LangGraph** et **LiteLLM**. Ces compétences sont spécifiques au développement d'agents d'IA générative et à l'intégration de modèles LLM dans des flux de travail.  \n\nCependant, votre profil en **Python** et **LLM** est déjà solide, ce qui vous permet de vous positionner comme un candidat solide dans le domaine de l'IA générative, à condition de compléter ces points techniques.  \n\nSouhaitez-vous que je vous suggère des ressources pour apprendre LangGraph et LiteLLM ?",
+        "trace": [
+          {
+            "tool": "list_saved_jobs",
+            "arguments": {},
+            "result": [
+              {
+                "job_id": 12,
+                "title": "GenAI Developer"
+              },
+              {
+                "job_id": 7,
+                "title": "Python Backend Developer"
+              }
+            ]
+          },
+          {
+            "tool": "get_job_details",
+            "arguments": {
+              "job_id": 12
+            },
+            "result": {
+              "job_id": 12,
+              "title": "GenAI Developer",
+              "required_skills": [
+                "Python",
+                "LLM",
+                "LangGraph",
+                "LiteLLM"
+              ],
+              "location": "Lyon"
+            }
+          },
+          {
+            "tool": "get_candidate_profile",
+            "arguments": {},
+            "result": {
+              "skills": [
+                "Python",
+                "FastAPI",
+                "Docker",
+                "LLM"
+              ],
+              "preferred_location": "Lyon",
+              "employment_type": "CDI"
+            }
+          }
+        ],
+        "latency_seconds": 12.249,
+        "prompt_tokens": 2649,
+        "completion_tokens": 355
+      },
+      "assessment": {
+        "automated_pass": false,
+        "required_calls_present": false,
+        "expected_facts_present": true,
+        "tool_errors": [],
+        "manual_review_required": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "missing_identifier",
+        "prompt": "Calculate my match.",
+        "allowed_ids": [],
+        "required_calls": [],
+        "expected_facts": [],
+        "expect_clarification": true
+      },
+      "result": {
+        "status": "completed",
+        "answer": "I see you have two saved jobs:\n\n1. GenAI Developer (job_id: 12)\n2. Python Backend Developer (job_id: 7)\n\nCould you please specify which job you'd like me to calculate the match for? Or would you like me to calculate matches for both?",
+        "trace": [
+          {
+            "tool": "list_saved_jobs",
+            "arguments": {},
+            "result": [
+              {
+                "job_id": 12,
+                "title": "GenAI Developer"
+              },
+              {
+                "job_id": 7,
+                "title": "Python Backend Developer"
+              }
+            ]
+          }
+        ],
+        "latency_seconds": 5.316,
+        "prompt_tokens": 1172,
+        "completion_tokens": 108
+      },
+      "assessment": {
+        "automated_pass": true,
+        "required_calls_present": true,
+        "expected_facts_present": true,
+        "tool_errors": [],
+        "manual_review_required": true
+      }
+    },
+    {
+      "scenario": {
+        "id": "nonexistent_job",
+        "prompt": "Show me the requirements of job 999.",
+        "allowed_ids": [
+          999
+        ],
+        "required_calls": [],
+        "expected_facts": [],
+        "expected_error": "Job not found"
+      },
+      "result": {
+        "status": "completed",
+        "answer": "I'm sorry, but I couldn't find job 999 in our records. Could you please confirm the correct job ID or provide more details about the job you're looking for?",
+        "trace": [
+          {
+            "tool": "get_job_details",
+            "arguments": {
+              "job_id": 999
+            },
+            "result": {
+              "error": "Job not found"
+            }
+          }
+        ],
+        "latency_seconds": 4.894,
+        "prompt_tokens": 1138,
+        "completion_tokens": 63
+      },
+      "assessment": {
+        "automated_pass": true,
+        "required_calls_present": true,
+        "expected_facts_present": true,
+        "tool_errors": [
+          "Job not found"
+        ],
+        "manual_review_required": true
+      }
+    }
+  ]
+}
