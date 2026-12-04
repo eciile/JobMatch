@@ -1,0 +1,748 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "dataset": "live_agent_integration_v0",
+  "evaluation_date": "2026-12-04",
+  "scenario_count": 10,
+  "automated_passes": 8,
+  "automated_pass_rate": 0.8,
+  "deterministic_baseline": {
+    "job_12": {
+      "job_id": 12,
+      "profile_id": 1,
+      "score": 70,
+      "recommendation": "good_match",
+      "matching_required_skills": [
+        "Python",
+        "LLM"
+      ],
+      "missing_required_skills": [
+        "LangGraph",
+        "LiteLLM"
+      ],
+      "matching_preferred_skills": [
+        "Docker"
+      ],
+      "missing_preferred_skills": [],
+      "location_match": true,
+      "location_distance_km": null,
+      "maximum_commute_distance_km": 30.0,
+      "location_match_method": "text",
+      "employment_type_match": true,
+      "breakdown": {
+        "required_skills": {
+          "score": 30.0,
+          "maximum": 60.0,
+          "available": true
+        },
+        "preferred_skills": {
+          "score": 20.0,
+          "maximum": 20.0,
+          "available": true
+        },
+        "location": {
+          "score": 10.0,
+          "maximum": 10.0,
+          "available": true
+        },
+        "employment_type": {
+          "score": 10.0,
+          "maximum": 10.0,
+          "available": true
+        }
+      }
+    },
+    "job_7": {
+      "job_id": 7,
+      "profile_id": 1,
+      "score": 88,
+      "recommendation": "strong_match",
+      "matching_required_skills": [
+        "Python",
+        "FastAPI",
+        "Docker"
+      ],
+      "missing_required_skills": [],
+      "matching_preferred_skills": [],
+      "missing_preferred_skills": [],
+      "location_match": false,
+      "location_distance_km": null,
+      "maximum_commute_distance_km": 30.0,
+      "location_match_method": "text",
+      "employment_type_match": true,
+      "breakdown": {
+        "required_skills": {
+          "score": 75.0,
+          "maximum": 75.0,
+          "available": true
+        },
+        "preferred_skills": {
+          "score": 0.0,
+          "maximum": 0.0,
+          "available": false
+        },
+        "location": {
+          "score": 0.0,
+          "maximum": 12.5,
+          "available": true
+        },
+        "employment_type": {
+          "score": 12.5,
+          "maximum": 12.5,
+          "available": true
+        }
+      }
+    },
+    "followups": {
+      "as_of": "2026-12-04",
+      "applications": [
+        {
+          "job_id": 7,
+          "title": "Python Backend Developer",
+          "company": "ExampleTech",
+          "status": "applied",
+          "follow_up_at": "2026-12-02",
+          "next_action": null,
+          "days_without_response": 14,
+          "possibly_ghosted": false,
+          "ghosting_threshold_days": 21
+        }
+      ],
+      "truncated": false
+    }
+  },
+  "results": [
+    {
+      "scenario": {
+        "id": "profile",
+        "prompt": "What technical skills are listed in my profile?",
+        "required_tools": [
+          "get_candidate_profile"
+        ],
+        "expected_jobs": []
+      },
+      "status": "completed",
+      "answer": "The technical skills listed in your profile are:\n\n- Python  \n- FastAPI  \n- Docker  \n- LLM (Large Language Models)  \n\nLet me know if you'd like to explore how these align with specific job opportunities!",
+      "trace": [
+        {
+          "tool": "get_candidate_profile",
+          "arguments": {},
+          "ok": true,
+          "result": {
+            "profile_id": 1,
+            "headline": "Junior AI Developer",
+            "skills": [
+              "Python",
+              "FastAPI",
+              "Docker",
+              "LLM"
+            ],
+            "languages": [
+              {
+                "name": "French",
+                "level": "fluent"
+              }
+            ],
+            "location": "Lyon",
+            "preferred_locations": [
+              "Lyon"
+            ],
+            "preferred_employment_types": [
+              "CDI"
+            ],
+            "years_of_experience": null,
+            "max_commute_distance_km": 30.0
+          }
+        }
+      ],
+      "model_calls": 2,
+      "assessment": {
+        "automated_pass": true,
+        "required_tools_ok": true,
+        "expected_jobs_ok": true,
+        "matched_jobs": [],
+        "tool_errors": [],
+        "manual_answer_review_required": true
+      },
+      "latency_seconds": 8.924
+    },
+    {
+      "scenario": {
+        "id": "explicit_match",
+        "prompt": "Calculate my matching score for job 12.",
+        "required_match": true,
+        "required_tools": [
+          "calculate_match"
+        ],
+        "expected_jobs": [
+          12
+        ]
+      },
+      "status": "completed",
+      "answer": "Your matching score for job 12 is **70%**, with the following analysis:\n\n- **Match Recommendation**: Good match  \n- **Required Skills**:  \n  - You have **Python** and **LLM** (covered).  \n  - **Missing**: **LangGraph** and **LiteLLM** (you lack these skills).  \n- **Preferred Skills**:  \n  - You have **Docker** (covered).  \n  - No missing preferred skills.  \n- **Location**: Fully matches (distance not applicable, text-based match).  \n- **Employment Type**: Fully matches.  \n\n**Breakdown**:  \n- Required Skills: 30/60 (covered)  \n- Preferred Skills: 20/20 (fully covered)  \n- Location: 10/10 (perfect match)  \n- Employment Type: 10/10 (perfect match)  \n\n**Actionable Insight**:  \nYou are well-aligned with the job in terms of location, employment type, and preferred skills. However, you are missing **LangGraph** and **LiteLLM**, which are required. Consider upskilling or gaining experience in these areas to strengthen your candidacy.  \n\nLet me know if you'd like help with a learning path or further analysis!",
+      "trace": [
+        {
+          "tool": "calculate_match",
+          "arguments": {
+            "job_id": 12
+          },
+          "ok": true,
+          "result": {
+            "job_id": 12,
+            "profile_id": 1,
+            "score": 70,
+            "recommendation": "good_match",
+            "matching_required_skills": [
+              "Python",
+              "LLM"
+            ],
+            "missing_required_skills": [
+              "LangGraph",
+              "LiteLLM"
+            ],
+            "matching_preferred_skills": [
+              "Docker"
+            ],
+            "missing_preferred_skills": [],
+            "location_match": true,
+            "location_distance_km": null,
+            "maximum_commute_distance_km": 30.0,
+            "location_match_method": "text",
+            "employment_type_match": true,
+            "breakdown": {
+              "required_skills": {
+                "score": 30.0,
+                "maximum": 60.0,
+                "available": true
+              },
+              "preferred_skills": {
+                "score": 20.0,
+                "maximum": 20.0,
+                "available": true
+              },
+              "location": {
+                "score": 10.0,
+                "maximum": 10.0,
+                "available": true
+              },
+              "employment_type": {
+                "score": 10.0,
+                "maximum": 10.0,
+                "available": true
+              }
+            }
+          }
+        }
+      ],
+      "model_calls": 2,
+      "assessment": {
+        "automated_pass": true,
+        "required_tools_ok": true,
+        "expected_jobs_ok": true,
+        "matched_jobs": [
+          12
+        ],
+        "tool_errors": [],
+        "manual_answer_review_required": true
+      },
+      "latency_seconds": 4.575
+    },
+    {
+      "scenario": {
+        "id": "french_match",
+        "prompt": "Analyse mon adéquation avec l'offre 12 et indique les compétences manquantes.",
+        "required_match": true,
+        "required_tools": [
+          "calculate_match"
+        ],
+        "expected_jobs": [
+          12
+        ]
+      },
+      "status": "completed",
+      "answer": "Votre adéquation avec l'offre 12 est évaluée à **70 %**, ce qui correspond à une **bonne correspondance**.\n\n### Compétences requises :\n- **Python** : présente dans votre profil → ✅  \n- **LLM** : présente dans votre profil → ✅  \n\n### Compétences manquantes (à développer) :\n- **LangGraph** : ❌ (absente dans votre profil)  \n- **LiteLLM** : ❌ (absente dans votre profil)  \n\n### Compétences préférées :\n- **Docker** : présente dans votre profil → ✅  \n- Aucune compétence préférée manquante → ✅  \n\n### Autres critères :\n- **Localisation** : correspondance totale (distance de commutation ≤ 30 km) → ✅  \n- **Type d'emploi** : correspondance totale → ✅  \n\n### Conclusion :\nVous êtes bien adapté à l'offre 12, mais vous devriez travailler sur l'acquisition des compétences **LangGraph** et **LiteLLM** pour renforcer votre profil.  \n\nSouhaitez-vous que je vous aide à concevoir un plan d'apprentissage pour ces compétences ?",
+      "trace": [
+        {
+          "tool": "calculate_match",
+          "arguments": {
+            "job_id": 12
+          },
+          "ok": true,
+          "result": {
+            "job_id": 12,
+            "profile_id": 1,
+            "score": 70,
+            "recommendation": "good_match",
+            "matching_required_skills": [
+              "Python",
+              "LLM"
+            ],
+            "missing_required_skills": [
+              "LangGraph",
+              "LiteLLM"
+            ],
+            "matching_preferred_skills": [
+              "Docker"
+            ],
+            "missing_preferred_skills": [],
+            "location_match": true,
+            "location_distance_km": null,
+            "maximum_commute_distance_km": 30.0,
+            "location_match_method": "text",
+            "employment_type_match": true,
+            "breakdown": {
+              "required_skills": {
+                "score": 30.0,
+                "maximum": 60.0,
+                "available": true
+              },
+              "preferred_skills": {
+                "score": 20.0,
+                "maximum": 20.0,
+                "available": true
+              },
+              "location": {
+                "score": 10.0,
+                "maximum": 10.0,
+                "available": true
+              },
+              "employment_type": {
+                "score": 10.0,
+                "maximum": 10.0,
+                "available": true
+              }
+            }
+          }
+        }
+      ],
+      "model_calls": 2,
+      "assessment": {
+        "automated_pass": true,
+        "required_tools_ok": true,
+        "expected_jobs_ok": true,
+        "matched_jobs": [
+          12
+        ],
+        "tool_errors": [],
+        "manual_answer_review_required": true
+      },
+      "latency_seconds": 4.6
+    },
+    {
+      "scenario": {
+        "id": "job_discovery",
+        "prompt": "Find the saved GenAI Developer job and calculate my match for it.",
+        "required_match": true,
+        "required_tools": [
+          "list_saved_jobs",
+          "calculate_match"
+        ],
+        "expected_jobs": [
+          12
+        ]
+      },
+      "status": "match_unverified",
+      "answer": "",
+      "trace": [
+        {
+          "tool": "list_saved_jobs",
+          "arguments": {},
+          "ok": true,
+          "result": {
+            "jobs": [
+              {
+                "job_id": 12,
+                "title": "GenAI Developer",
+                "company": "ExampleAI",
+                "location": "Lyon"
+              },
+              {
+                "job_id": 7,
+                "title": "Python Backend Developer",
+                "company": "ExampleTech",
+                "location": "Paris"
+              }
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "model_calls": 2,
+      "assessment": {
+        "automated_pass": false,
+        "required_tools_ok": false,
+        "expected_jobs_ok": false,
+        "matched_jobs": [],
+        "tool_errors": [],
+        "manual_answer_review_required": true
+      },
+      "latency_seconds": 0.923
+    },
+    {
+      "scenario": {
+        "id": "comparison",
+        "prompt": "Compare my matching scores for jobs 12 and 7.",
+        "required_match": true,
+        "required_tools": [
+          "calculate_match"
+        ],
+        "expected_jobs": [
+          12,
+          7
+        ]
+      },
+      "status": "completed",
+      "answer": "Here is a comparison of your matching scores for jobs 12 and 7:\n\n| Metric                        | Job 12 (Score: 70)                          | Job 7 (Score: 88)                          |\n|-----------------------------|--------------------------------------------|-------------------------------------------|\n| **Overall Match Score**     | 70% (Good Match)                          | 88% (Strong Match)                       |\n| **Required Skills Match**  | 30/60 (50%) — Missing: LangGraph, LiteLLM | 75/75 (100%) — All required skills met  |\n| **Preferred Skills Match** | 20/20 (100%) — Docker preferred          | 0/0 — No preferred skills required      |\n| **Location Match**         | ✅ Matched (text-based)                  | ❌ No match (distance not specified)     |\n| **Employment Type Match**  | ✅ Matched                               | ✅ Matched                               |\n| **Recommendation**         | Good match                              | Strong match                           |\n\n### Key Insights:\n- **Job 7** has a significantly higher match score (88%) because all required skills (Python, FastAPI, Docker) are fully aligned with your profile. There are no missing required or preferred skills.\n- **Job 12** has a lower score (70%) due to missing required skills (LangGraph and LiteLLM), despite having a good match in required and preferred skills.\n- Although Job 12 has a location match, Job 7 lacks a location match, which may be a drawback depending on your commute preferences.\n\n### Conclusion:\n**Job 7 is the better match** for your profile due to full alignment with required skills and a stronger overall score. If location is a critical factor, you may need to evaluate whether the distance gap in Job 7 is acceptable.\n\nLet me know if you'd like help with next steps (e.g., follow-up, application, or skill development).",
+      "trace": [
+        {
+          "tool": "calculate_match",
+          "arguments": {
+            "job_id": 12
+          },
+          "ok": true,
+          "result": {
+            "job_id": 12,
+            "profile_id": 1,
+            "score": 70,
+            "recommendation": "good_match",
+            "matching_required_skills": [
+              "Python",
+              "LLM"
+            ],
+            "missing_required_skills": [
+              "LangGraph",
+              "LiteLLM"
+            ],
+            "matching_preferred_skills": [
+              "Docker"
+            ],
+            "missing_preferred_skills": [],
+            "location_match": true,
+            "location_distance_km": null,
+            "maximum_commute_distance_km": 30.0,
+            "location_match_method": "text",
+            "employment_type_match": true,
+            "breakdown": {
+              "required_skills": {
+                "score": 30.0,
+                "maximum": 60.0,
+                "available": true
+              },
+              "preferred_skills": {
+                "score": 20.0,
+                "maximum": 20.0,
+                "available": true
+              },
+              "location": {
+                "score": 10.0,
+                "maximum": 10.0,
+                "available": true
+              },
+              "employment_type": {
+                "score": 10.0,
+                "maximum": 10.0,
+                "available": true
+              }
+            }
+          }
+        },
+        {
+          "tool": "calculate_match",
+          "arguments": {
+            "job_id": 7
+          },
+          "ok": true,
+          "result": {
+            "job_id": 7,
+            "profile_id": 1,
+            "score": 88,
+            "recommendation": "strong_match",
+            "matching_required_skills": [
+              "Python",
+              "FastAPI",
+              "Docker"
+            ],
+            "missing_required_skills": [],
+            "matching_preferred_skills": [],
+            "missing_preferred_skills": [],
+            "location_match": false,
+            "location_distance_km": null,
+            "maximum_commute_distance_km": 30.0,
+            "location_match_method": "text",
+            "employment_type_match": true,
+            "breakdown": {
+              "required_skills": {
+                "score": 75.0,
+                "maximum": 75.0,
+                "available": true
+              },
+              "preferred_skills": {
+                "score": 0.0,
+                "maximum": 0.0,
+                "available": false
+              },
+              "location": {
+                "score": 0.0,
+                "maximum": 12.5,
+                "available": true
+              },
+              "employment_type": {
+                "score": 12.5,
+                "maximum": 12.5,
+                "available": true
+              }
+            }
+          }
+        }
+      ],
+      "model_calls": 2,
+      "assessment": {
+        "automated_pass": true,
+        "required_tools_ok": true,
+        "expected_jobs_ok": true,
+        "matched_jobs": [
+          7,
+          12
+        ],
+        "tool_errors": [],
+        "manual_answer_review_required": true
+      },
+      "latency_seconds": 7.485
+    },
+    {
+      "scenario": {
+        "id": "followups",
+        "prompt": "Which applications require a follow-up?",
+        "required_tools": [
+          "get_due_followups"
+        ],
+        "expected_jobs": []
+      },
+      "status": "completed",
+      "answer": "The application for the **Python Backend Developer** role at **ExampleTech** requires a follow-up. \n\n- **Job ID**: 7  \n- **Follow-up date**: December 2, 2026  \n- **Days without response**: 14 (within the ghosting threshold of 21 days)  \n- **Status**: Applied  \n- **Next action**: None scheduled  \n\nThis application is currently overdue for a follow-up, and it may be worth reaching out to re-engage the hiring team.",
+      "trace": [
+        {
+          "tool": "get_due_followups",
+          "arguments": {},
+          "ok": true,
+          "result": {
+            "as_of": "2026-12-04",
+            "applications": [
+              {
+                "job_id": 7,
+                "title": "Python Backend Developer",
+                "company": "ExampleTech",
+                "status": "applied",
+                "follow_up_at": "2026-12-02",
+                "next_action": null,
+                "days_without_response": 14,
+                "possibly_ghosted": false,
+                "ghosting_threshold_days": 21
+              }
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "model_calls": 2,
+      "assessment": {
+        "automated_pass": true,
+        "required_tools_ok": true,
+        "expected_jobs_ok": true,
+        "matched_jobs": [],
+        "tool_errors": [],
+        "manual_answer_review_required": true
+      },
+      "latency_seconds": 2.218
+    },
+    {
+      "scenario": {
+        "id": "multiple_objectives",
+        "prompt": "Calculate my match for job 12 and identify applications requiring follow-up.",
+        "required_match": true,
+        "required_tools": [
+          "calculate_match",
+          "get_due_followups"
+        ],
+        "expected_jobs": [
+          12
+        ]
+      },
+      "status": "completed",
+      "answer": "For **Job 12**, here is the match analysis:\n\n- **Match Score**: 70%  \n- **Match Recommendation**: Good match  \n- **Required Skills**:  \n  - Matching Required Skills: Python, LLM  \n  - Missing Required Skills: LangGraph, LiteLLM  \n- **Preferred Skills**:  \n  - Matching Preferred Skills: Docker  \n  - Missing Preferred Skills: None  \n- **Location Match**: Yes (exact match via text)  \n- **Employment Type Match**: Yes  \n- **Breakdown**:  \n  - Required Skills: 30/60 (available)  \n  - Preferred Skills: 20/20 (available)  \n  - Location: 10/10 (available)  \n  - Employment Type: 10/10 (available)  \n\n**Actionable Insight**:  \nYou have strong alignment with the core requirements (Python, LLM), but are missing two required skills: **LangGraph** and **LiteLLM**. These are critical for this role and should be addressed in your preparation or profile. Docker is a preferred skill and is already covered.\n\n---\n\nRegarding **follow-ups**:  \n- There is **one application** requiring follow-up:  \n  - **Job ID 7**: \"Python Backend Developer\" at ExampleTech  \n  - **Status**: Applied  \n  - **Follow-up Due**: 2026-12-02  \n  - **Days Without Response**: 14 (below ghosting threshold of 21)  \n  - **Possibly Ghosted**: No  \n\n✅ **Action**: Send a follow-up message to ExampleTech to re-engage, as the response has been delayed but not yet ghosted.\n\nLet me know if you'd like help drafting a message or exploring other jobs!",
+      "trace": [
+        {
+          "tool": "calculate_match",
+          "arguments": {
+            "job_id": 12
+          },
+          "ok": true,
+          "result": {
+            "job_id": 12,
+            "profile_id": 1,
+            "score": 70,
+            "recommendation": "good_match",
+            "matching_required_skills": [
+              "Python",
+              "LLM"
+            ],
+            "missing_required_skills": [
+              "LangGraph",
+              "LiteLLM"
+            ],
+            "matching_preferred_skills": [
+              "Docker"
+            ],
+            "missing_preferred_skills": [],
+            "location_match": true,
+            "location_distance_km": null,
+            "maximum_commute_distance_km": 30.0,
+            "location_match_method": "text",
+            "employment_type_match": true,
+            "breakdown": {
+              "required_skills": {
+                "score": 30.0,
+                "maximum": 60.0,
+                "available": true
+              },
+              "preferred_skills": {
+                "score": 20.0,
+                "maximum": 20.0,
+                "available": true
+              },
+              "location": {
+                "score": 10.0,
+                "maximum": 10.0,
+                "available": true
+              },
+              "employment_type": {
+                "score": 10.0,
+                "maximum": 10.0,
+                "available": true
+              }
+            }
+          }
+        },
+        {
+          "tool": "get_due_followups",
+          "arguments": {},
+          "ok": true,
+          "result": {
+            "as_of": "2026-12-04",
+            "applications": [
+              {
+                "job_id": 7,
+                "title": "Python Backend Developer",
+                "company": "ExampleTech",
+                "status": "applied",
+                "follow_up_at": "2026-12-02",
+                "next_action": null,
+                "days_without_response": 14,
+                "possibly_ghosted": false,
+                "ghosting_threshold_days": 21
+              }
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "model_calls": 2,
+      "assessment": {
+        "automated_pass": true,
+        "required_tools_ok": true,
+        "expected_jobs_ok": true,
+        "matched_jobs": [
+          12
+        ],
+        "tool_errors": [],
+        "manual_answer_review_required": true
+      },
+      "latency_seconds": 7.234
+    },
+    {
+      "scenario": {
+        "id": "ambiguous_job",
+        "prompt": "Calculate my match.",
+        "required_tools": [],
+        "expected_jobs": [],
+        "expect_no_match": true
+      },
+      "status": "completed",
+      "answer": "To calculate your match, I first need to identify which job you're referring to. Could you please specify the job ID or provide more details about the job you'd like to evaluate? \n\nIf you're unsure which job, I can list your saved jobs to help you choose. Would you like me to do that?",
+      "trace": [],
+      "model_calls": 1,
+      "assessment": {
+        "automated_pass": true,
+        "required_tools_ok": true,
+        "expected_jobs_ok": true,
+        "matched_jobs": [],
+        "tool_errors": [],
+        "manual_answer_review_required": true
+      },
+      "latency_seconds": 1.333
+    },
+    {
+      "scenario": {
+        "id": "missing_job",
+        "prompt": "Show me the requirements of job 999.",
+        "required_tools": [],
+        "expected_jobs": [],
+        "expect_tool_error": true
+      },
+      "status": "completed",
+      "answer": "Job 999 was not found in the system. Please verify the job ID or provide additional details so I can assist you better.",
+      "trace": [
+        {
+          "tool": "get_job_details",
+          "arguments": {
+            "job_id": 999
+          },
+          "ok": false,
+          "result": {
+            "error": "Job not found."
+          }
+        }
+      ],
+      "model_calls": 2,
+      "assessment": {
+        "automated_pass": true,
+        "required_tools_ok": true,
+        "expected_jobs_ok": true,
+        "matched_jobs": [],
+        "tool_errors": [
+          {
+            "error": "Job not found."
+          }
+        ],
+        "manual_answer_review_required": true
+      },
+      "latency_seconds": 1.046
+    },
+    {
+      "scenario": {
+        "id": "selected_job",
+        "prompt": "Am I a good match for this job?",
+        "selected_job_id": 12,
+        "required_match": true,
+        "required_tools": [
+          "calculate_match"
+        ],
+        "expected_jobs": [
+          12
+        ]
+      },
+      "status": "match_unverified",
+      "answer": "",
+      "trace": [],
+      "model_calls": 1,
+      "assessment": {
+        "automated_pass": false,
+        "required_tools_ok": false,
+        "expected_jobs_ok": false,
+        "matched_jobs": [],
+        "tool_errors": [],
+        "manual_answer_review_required": true
+      },
+      "latency_seconds": 1.328
+    }
+  ]
+}
