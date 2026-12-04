@@ -340,7 +340,7 @@ async def evaluate():
     output = (
         Path(__file__).parent
         / "results"
-        / "live_agent_qwen3_4b_v0.json"
+        / "live_agent_qwen3_4b_v1.json"
     )
 
     output.parent.mkdir(parents=True, exist_ok=True)
