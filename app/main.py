@@ -13,6 +13,7 @@ from sqlalchemy import select  # type: ignore
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app.assistant_api import router as assistant_router
 from app.database import get_session
 from app.models import (
     ApplicationEvent,
@@ -82,6 +83,8 @@ app = FastAPI(
     ),
     version="0.2.0",
 )
+app.include_router(assistant_router)
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[

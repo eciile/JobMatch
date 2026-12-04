@@ -19,7 +19,20 @@ A text-based location match is not a measured distance. If distance is null,
 say it was not calculated. Maximum commute distance is a preference, not a measurement.
 An unavailable scoring category is not a zero score or a failed requirement.
 Answer in the user's language. If a tool fails, report the limitation.
-Never claim to have submitted or modified an application."""
+Never claim to have submitted or modified an application.
+When a matching score is requested for an explicitly identified
+or selected job, call calculate_match directly.
+
+The calculate_match tool already retrieves the candidate profile
+and job requirements internally.
+
+Do not list saved jobs, retrieve job details or retrieve the
+candidate profile before calculating a match when the job ID
+is already known, unless the user explicitly requests those
+additional details.
+
+After receiving the matching result, answer the user unless
+another explicitly requested objective remains unfinished."""
 
 
 def _tool(name, description, job_id=False):

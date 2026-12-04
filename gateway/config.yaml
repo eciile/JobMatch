@@ -1,0 +1,24 @@
+model_list:
+  - model_name: jobmatch-primary
+    model_info:
+      id: qwen3-primary
+    litellm_params:
+      model: ollama_chat/qwen3:4b-instruct-2507-q4_K_M
+      api_base: http://ollama:11434
+
+  - model_name: jobmatch-fallback
+    model_info:
+      id: qwen25-fallback
+    litellm_params:
+      model: ollama_chat/qwen2.5:3b
+      api_base: http://ollama:11434
+
+router_settings:
+  num_retries: 0
+  timeout: 120
+  fallbacks:
+    - jobmatch-primary:
+        - jobmatch-fallback
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

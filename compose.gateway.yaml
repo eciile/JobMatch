@@ -1,0 +1,24 @@
+services:
+  litellm:
+    image: ghcr.io/berriai/litellm@sha256:2a7674629d3fe9307c7906a2d72488de6a875e27228fbe0332756753ec4d24b2
+    command:
+      - "--config"
+      - "/app/gateway/config.yaml"
+      - "--port"
+      - "4000"
+    environment:
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?Set gateway key}
+    volumes:
+      - ./gateway:/app/gateway:ro
+    depends_on:
+      ollama:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:4000:4000"
+    restart: unless-stopped
+  backend:
+    environment:
+      AGENT_PROVIDER: litellm
+      GATEWAY_HOST: http://litellm:4000
+      GATEWAY_MODEL: jobmatch-primary
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?Set gateway key}

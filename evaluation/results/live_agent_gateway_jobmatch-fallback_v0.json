@@ -1,0 +1,1014 @@
+{
+  "model": "jobmatch-fallback",
+  "dataset": "live_agent_integration_v0",
+  "evaluation_date": "2026-12-04",
+  "scenario_count": 10,
+  "automated_passes": 9,
+  "automated_pass_rate": 0.9,
+  "deterministic_baseline": {
+    "job_12": {
+      "job_id": 12,
+      "profile_id": 1,
+      "score": 70,
+      "recommendation": "good_match",
+      "matching_required_skills": [
+        "Python",
+        "LLM"
+      ],
+      "missing_required_skills": [
+        "LangGraph",
+        "LiteLLM"
+      ],
+      "matching_preferred_skills": [
+        "Docker"
+      ],
+      "missing_preferred_skills": [],
+      "location_match": true,
+      "location_distance_km": null,
+      "maximum_commute_distance_km": 30.0,
+      "location_match_method": "text",
+      "employment_type_match": true,
+      "breakdown": {
+        "required_skills": {
+          "score": 30.0,
+          "maximum": 60.0,
+          "available": true
+        },
+        "preferred_skills": {
+          "score": 20.0,
+          "maximum": 20.0,
+          "available": true
+        },
+        "location": {
+          "score": 10.0,
+          "maximum": 10.0,
+          "available": true
+        },
+        "employment_type": {
+          "score": 10.0,
+          "maximum": 10.0,
+          "available": true
+        }
+      }
+    },
+    "job_7": {
+      "job_id": 7,
+      "profile_id": 1,
+      "score": 88,
+      "recommendation": "strong_match",
+      "matching_required_skills": [
+        "Python",
+        "FastAPI",
+        "Docker"
+      ],
+      "missing_required_skills": [],
+      "matching_preferred_skills": [],
+      "missing_preferred_skills": [],
+      "location_match": false,
+      "location_distance_km": null,
+      "maximum_commute_distance_km": 30.0,
+      "location_match_method": "text",
+      "employment_type_match": true,
+      "breakdown": {
+        "required_skills": {
+          "score": 75.0,
+          "maximum": 75.0,
+          "available": true
+        },
+        "preferred_skills": {
+          "score": 0.0,
+          "maximum": 0.0,
+          "available": false
+        },
+        "location": {
+          "score": 0.0,
+          "maximum": 12.5,
+          "available": true
+        },
+        "employment_type": {
+          "score": 12.5,
+          "maximum": 12.5,
+          "available": true
+        }
+      }
+    },
+    "followups": {
+      "as_of": "2026-12-04",
+      "applications": [
+        {
+          "job_id": 7,
+          "title": "Python Backend Developer",
+          "company": "ExampleTech",
+          "status": "applied",
+          "follow_up_at": "2026-12-02",
+          "next_action": null,
+          "days_without_response": 14,
+          "possibly_ghosted": false,
+          "ghosting_threshold_days": 21
+        }
+      ],
+      "truncated": false
+    }
+  },
+  "results": [
+    {
+      "scenario": {
+        "id": "profile",
+        "prompt": "What technical skills are listed in my profile?",
+        "required_tools": [
+          "get_candidate_profile"
+        ],
+        "expected_jobs": []
+      },
+      "status": "completed",
+      "answer": "Your profile lists the following technical skills: Python, FastAPI, Docker, and LLM. Please note that years of experience and preferred commute distance are not provided in your profile.",
+      "trace": [
+        {
+          "tool": "get_candidate_profile",
+          "arguments": {},
+          "ok": true,
+          "result": {
+            "profile_id": 1,
+            "headline": "Junior AI Developer",
+            "skills": [
+              "Python",
+              "FastAPI",
+              "Docker",
+              "LLM"
+            ],
+            "languages": [
+              {
+                "name": "French",
+                "level": "fluent"
+              }
+            ],
+            "location": "Lyon",
+            "preferred_locations": [
+              "Lyon"
+            ],
+            "preferred_employment_types": [
+              "CDI"
+            ],
+            "years_of_experience": null,
+            "max_commute_distance_km": 30.0
+          }
+        }
+      ],
+      "model_calls": 2,
+      "gateway_metadata": {
+        "model": "jobmatch-fallback",
+        "usage": {
+          "completion_tokens": 37,
+          "prompt_tokens": 723,
+          "total_tokens": 760
+        },
+        "x-litellm-model-id": "qwen25-fallback",
+        "x-litellm-model-name": "ollama_chat/qwen2.5:3b",
+        "x-litellm-attempted-fallbacks": "0",
+        "x-litellm-response-duration-ms": "483.86502265930176"
+      },
+      "assessment": {
+        "automated_pass": true,
+        "required_tools_ok": true,
+        "expected_jobs_ok": true,
+        "matched_jobs": [],
+        "tool_errors": [],
+        "manual_answer_review_required": true
+      },
+      "latency_seconds": 3.789
+    },
+    {
+      "scenario": {
+        "id": "explicit_match",
+        "prompt": "Calculate my matching score for job 12.",
+        "required_match": true,
+        "required_tools": [
+          "calculate_match"
+        ],
+        "expected_jobs": [
+          12
+        ]
+      },
+      "status": "completed",
+      "answer": "Your matching score for job 12 is 70, indicating a good match. Here's a breakdown of your skills and preferences:\n\n- **Required Skills**: You have 30 out of 60 points in required skills, which are Python and LLM. You are missing skills in LangGraph and LiteLLM.\n- **Preferred Skills**: You have 20 out of 20 points in preferred skills, which are Docker.\n- **Location**: Your location match is at 10 out of 10, which is perfect.\n- **Employment Type**: Your employment type match is also at 10 out of 10.\n\nYour maximum commute distance is 30 kilometers. \n\nThe score is calculated based on the available skills and preferences, and the maximum score for each category is 10. Your score in each category is as follows:\n- Required Skills: 30 out of 60\n- Preferred Skills: 20 out of 20\n- Location: 10 out of 10\n- Employment Type: 10 out of 10\n\nYou can focus on acquiring the missing skills in LangGraph and LiteLLM to potentially improve your score.",
+      "trace": [
+        {
+          "tool": "calculate_match",
+          "arguments": {
+            "job_id": 12
+          },
+          "ok": true,
+          "result": {
+            "job_id": 12,
+            "profile_id": 1,
+            "score": 70,
+            "recommendation": "good_match",
+            "matching_required_skills": [
+              "Python",
+              "LLM"
+            ],
+            "missing_required_skills": [
+              "LangGraph",
+              "LiteLLM"
+            ],
+            "matching_preferred_skills": [
+              "Docker"
+            ],
+            "missing_preferred_skills": [],
+            "location_match": true,
+            "location_distance_km": null,
+            "maximum_commute_distance_km": 30.0,
+            "location_match_method": "text",
+            "employment_type_match": true,
+            "breakdown": {
+              "required_skills": {
+                "score": 30.0,
+                "maximum": 60.0,
+                "available": true
+              },
+              "preferred_skills": {
+                "score": 20.0,
+                "maximum": 20.0,
+                "available": true
+              },
+              "location": {
+                "score": 10.0,
+                "maximum": 10.0,
+                "available": true
+              },
+              "employment_type": {
+                "score": 10.0,
+                "maximum": 10.0,
+                "available": true
+              }
+            }
+          }
+        }
+      ],
+      "model_calls": 2,
+      "gateway_metadata": {
+        "model": "jobmatch-fallback",
+        "usage": {
+          "completion_tokens": 252,
+          "prompt_tokens": 861,
+          "total_tokens": 1113
+        },
+        "x-litellm-model-id": "qwen25-fallback",
+        "x-litellm-model-name": "ollama_chat/qwen2.5:3b",
+        "x-litellm-attempted-fallbacks": "0",
+        "x-litellm-response-duration-ms": "3096.5981483459473"
+      },
+      "assessment": {
+        "automated_pass": true,
+        "required_tools_ok": true,
+        "expected_jobs_ok": true,
+        "matched_jobs": [
+          12
+        ],
+        "tool_errors": [],
+        "manual_answer_review_required": true
+      },
+      "latency_seconds": 3.529
+    },
+    {
+      "scenario": {
+        "id": "french_match",
+        "prompt": "Analyse mon adéquation avec l'offre 12 et indique les compétences manquantes.",
+        "required_match": true,
+        "required_tools": [
+          "calculate_match"
+        ],
+        "expected_jobs": [
+          12
+        ]
+      },
+      "status": "completed",
+      "answer": "Voici l'analyse de votre adéquation avec l'offre 12 :\n\n- **Score de compatibilité** : 70\n- **Catégorie recommandée** : bon_match\n\n**Compétences requises manquantes** :\n- LangGraph\n- LiteLLM\n\n**Compétences préférées** :\n- Docker\n\n**Autres détails** :\n- Le score de compatibilité pour les compétences requises est de 30 sur 60.\n- Le score de compatibilité pour les compétences préférées est de 20 sur 20.\n- Le score de compatibilité pour la localisation est de 10 sur 10.\n- Le score de compatibilité pour le type de contrat est de 10 sur 10.\n\n**Autres informations** :\n- La distance de localisation n'a pas été calculée.\n- Le maximum de trajet autorisé est de 30 km.\n- Le type de contrat est conforme à ce que vous recherchez.\n\nSi vous avez des questions sur ces résultats ou avez besoin d'aide pour développer vos compétences manquantes, n'hésitez pas à me le faire savoir.",
+      "trace": [
+        {
+          "tool": "calculate_match",
+          "arguments": {
+            "job_id": 12
+          },
+          "ok": true,
+          "result": {
+            "job_id": 12,
+            "profile_id": 1,
+            "score": 70,
+            "recommendation": "good_match",
+            "matching_required_skills": [
+              "Python",
+              "LLM"
+            ],
+            "missing_required_skills": [
+              "LangGraph",
+              "LiteLLM"
+            ],
+            "matching_preferred_skills": [
+              "Docker"
+            ],
+            "missing_preferred_skills": [],
+            "location_match": true,
+            "location_distance_km": null,
+            "maximum_commute_distance_km": 30.0,
+            "location_match_method": "text",
+            "employment_type_match": true,
+            "breakdown": {
+              "required_skills": {
+                "score": 30.0,
+                "maximum": 60.0,
+                "available": true
+              },
+              "preferred_skills": {
+                "score": 20.0,
+                "maximum": 20.0,
+                "available": true
+              },
+              "location": {
+                "score": 10.0,
+                "maximum": 10.0,
+                "available": true
+              },
+              "employment_type": {
+                "score": 10.0,
+                "maximum": 10.0,
+                "available": true
+              }
+            }
+          }
+        }
+      ],
+      "model_calls": 2,
+      "gateway_metadata": {
+        "model": "jobmatch-fallback",
+        "usage": {
+          "completion_tokens": 260,
+          "prompt_tokens": 876,
+          "total_tokens": 1136
+        },
+        "x-litellm-model-id": "qwen25-fallback",
+        "x-litellm-model-name": "ollama_chat/qwen2.5:3b",
+        "x-litellm-attempted-fallbacks": "0",
+        "x-litellm-response-duration-ms": "3273.6430168151855"
+      },
+      "assessment": {
+        "automated_pass": true,
+        "required_tools_ok": true,
+        "expected_jobs_ok": true,
+        "matched_jobs": [
+          12
+        ],
+        "tool_errors": [],
+        "manual_answer_review_required": true
+      },
+      "latency_seconds": 3.623
+    },
+    {
+      "scenario": {
+        "id": "job_discovery",
+        "prompt": "Find the saved GenAI Developer job and calculate my match for it.",
+        "required_match": true,
+        "required_tools": [
+          "list_saved_jobs",
+          "calculate_match"
+        ],
+        "expected_jobs": [
+          12
+        ]
+      },
+      "status": "completed",
+      "answer": "You have a saved job titled \"GenAI Developer\" at ExampleAI in Lyon. Your match score for this job is 70, indicating a \"good_match\". Here are the details of your match:\n\n- **Required Skills**: You have the skills \"Python\" and \"LLM\" covered, but you are missing \"LangGraph\" and \"LiteLLM\".\n- **Preferred Skills**: You have the skill \"Docker\" covered, but there are no preferred skills to match.\n- **Location**: Your match for the location is considered good, with a text-based match method.\n- **Employment Type**: Your match for the employment type is also considered good.\n\nThe breakdown of the match score is as follows:\n- Required Skills: 30 out of 60\n- Preferred Skills: 20 out of 20\n- Location: 10 out of 10\n- Employment Type: 10 out of 10\n\nYou can use this information to prepare for the job application.",
+      "trace": [
+        {
+          "tool": "list_saved_jobs",
+          "arguments": {},
+          "ok": true,
+          "result": {
+            "jobs": [
+              {
+                "job_id": 12,
+                "title": "GenAI Developer",
+                "company": "ExampleAI",
+                "location": "Lyon"
+              },
+              {
+                "job_id": 7,
+                "title": "Python Backend Developer",
+                "company": "ExampleTech",
+                "location": "Paris"
+              }
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "tool": "calculate_match",
+          "arguments": {
+            "job_id": 12
+          },
+          "ok": true,
+          "result": {
+            "job_id": 12,
+            "profile_id": 1,
+            "score": 70,
+            "recommendation": "good_match",
+            "matching_required_skills": [
+              "Python",
+              "LLM"
+            ],
+            "missing_required_skills": [
+              "LangGraph",
+              "LiteLLM"
+            ],
+            "matching_preferred_skills": [
+              "Docker"
+            ],
+            "missing_preferred_skills": [],
+            "location_match": true,
+            "location_distance_km": null,
+            "maximum_commute_distance_km": 30.0,
+            "location_match_method": "text",
+            "employment_type_match": true,
+            "breakdown": {
+              "required_skills": {
+                "score": 30.0,
+                "maximum": 60.0,
+                "available": true
+              },
+              "preferred_skills": {
+                "score": 20.0,
+                "maximum": 20.0,
+                "available": true
+              },
+              "location": {
+                "score": 10.0,
+                "maximum": 10.0,
+                "available": true
+              },
+              "employment_type": {
+                "score": 10.0,
+                "maximum": 10.0,
+                "available": true
+              }
+            }
+          }
+        }
+      ],
+      "model_calls": 3,
+      "gateway_metadata": {
+        "model": "jobmatch-fallback",
+        "usage": {
+          "completion_tokens": 210,
+          "prompt_tokens": 965,
+          "total_tokens": 1175
+        },
+        "x-litellm-model-id": "qwen25-fallback",
+        "x-litellm-model-name": "ollama_chat/qwen2.5:3b",
+        "x-litellm-attempted-fallbacks": "0",
+        "x-litellm-response-duration-ms": "2685.798168182373"
+      },
+      "assessment": {
+        "automated_pass": true,
+        "required_tools_ok": true,
+        "expected_jobs_ok": true,
+        "matched_jobs": [
+          12
+        ],
+        "tool_errors": [],
+        "manual_answer_review_required": true
+      },
+      "latency_seconds": 3.375
+    },
+    {
+      "scenario": {
+        "id": "comparison",
+        "prompt": "Compare my matching scores for jobs 12 and 7.",
+        "required_match": true,
+        "required_tools": [
+          "calculate_match"
+        ],
+        "expected_jobs": [
+          12,
+          7
+        ]
+      },
+      "status": "completed",
+      "answer": "The matching score for job 7, titled \"Python Backend Developer\" at ExampleTech in Paris, is 88. This job is considered a \"strong match\" for you. The score breakdown is as follows:\n- Required skills: 75 out of 75, available.\n- Preferred skills: 0 out of 0, not applicable as there are no preferred skills listed for this job.\n- Location match: 0 out of 12.5, not applicable as the location match method is text-based and not a numerical distance.\n- Employment type match: 12.5 out of 12.5, available.\n\nPlease note that the location match score is based on a text-based comparison and not a calculated distance. If you have any further questions or need additional information, feel free to ask.",
+      "trace": [
+        {
+          "tool": "list_saved_jobs",
+          "arguments": {},
+          "ok": true,
+          "result": {
+            "jobs": [
+              {
+                "job_id": 12,
+                "title": "GenAI Developer",
+                "company": "ExampleAI",
+                "location": "Lyon"
+              },
+              {
+                "job_id": 7,
+                "title": "Python Backend Developer",
+                "company": "ExampleTech",
+                "location": "Paris"
+              }
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "tool": "calculate_match",
+          "arguments": {
+            "job_id": 12
+          },
+          "ok": true,
+          "result": {
+            "job_id": 12,
+            "profile_id": 1,
+            "score": 70,
+            "recommendation": "good_match",
+            "matching_required_skills": [
+              "Python",
+              "LLM"
+            ],
+            "missing_required_skills": [
+              "LangGraph",
+              "LiteLLM"
+            ],
+            "matching_preferred_skills": [
+              "Docker"
+            ],
+            "missing_preferred_skills": [],
+            "location_match": true,
+            "location_distance_km": null,
+            "maximum_commute_distance_km": 30.0,
+            "location_match_method": "text",
+            "employment_type_match": true,
+            "breakdown": {
+              "required_skills": {
+                "score": 30.0,
+                "maximum": 60.0,
+                "available": true
+              },
+              "preferred_skills": {
+                "score": 20.0,
+                "maximum": 20.0,
+                "available": true
+              },
+              "location": {
+                "score": 10.0,
+                "maximum": 10.0,
+                "available": true
+              },
+              "employment_type": {
+                "score": 10.0,
+                "maximum": 10.0,
+                "available": true
+              }
+            }
+          }
+        },
+        {
+          "tool": "calculate_match",
+          "arguments": {
+            "job_id": 7
+          },
+          "ok": true,
+          "result": {
+            "job_id": 7,
+            "profile_id": 1,
+            "score": 88,
+            "recommendation": "strong_match",
+            "matching_required_skills": [
+              "Python",
+              "FastAPI",
+              "Docker"
+            ],
+            "missing_required_skills": [],
+            "matching_preferred_skills": [],
+            "missing_preferred_skills": [],
+            "location_match": false,
+            "location_distance_km": null,
+            "maximum_commute_distance_km": 30.0,
+            "location_match_method": "text",
+            "employment_type_match": true,
+            "breakdown": {
+              "required_skills": {
+                "score": 75.0,
+                "maximum": 75.0,
+                "available": true
+              },
+              "preferred_skills": {
+                "score": 0.0,
+                "maximum": 0.0,
+                "available": false
+              },
+              "location": {
+                "score": 0.0,
+                "maximum": 12.5,
+                "available": true
+              },
+              "employment_type": {
+                "score": 12.5,
+                "maximum": 12.5,
+                "available": true
+              }
+            }
+          }
+        }
+      ],
+      "model_calls": 5,
+      "gateway_metadata": {
+        "model": "jobmatch-fallback",
+        "usage": {
+          "completion_tokens": 170,
+          "prompt_tokens": 1444,
+          "total_tokens": 1614
+        },
+        "x-litellm-model-id": "qwen25-fallback",
+        "x-litellm-model-name": "ollama_chat/qwen2.5:3b",
+        "x-litellm-attempted-fallbacks": "0",
+        "x-litellm-response-duration-ms": "2229.506015777588"
+      },
+      "assessment": {
+        "automated_pass": true,
+        "required_tools_ok": true,
+        "expected_jobs_ok": true,
+        "matched_jobs": [
+          7,
+          12
+        ],
+        "tool_errors": [],
+        "manual_answer_review_required": true
+      },
+      "latency_seconds": 8.585
+    },
+    {
+      "scenario": {
+        "id": "followups",
+        "prompt": "Which applications require a follow-up?",
+        "required_tools": [
+          "get_due_followups"
+        ],
+        "expected_jobs": []
+      },
+      "status": "completed",
+      "answer": "Here are the applications that require a follow-up:\n\n- Job Title: Python Backend Developer\n- Company: ExampleTech\n- Status: Applied\n- Next Follow-Up: December 2, 2026\n- Days Without Response: 14 days\n- Possible Ghosting: No\n\nPlease schedule a follow-up as soon as possible.",
+      "trace": [
+        {
+          "tool": "get_due_followups",
+          "arguments": {},
+          "ok": true,
+          "result": {
+            "as_of": "2026-12-04",
+            "applications": [
+              {
+                "job_id": 7,
+                "title": "Python Backend Developer",
+                "company": "ExampleTech",
+                "status": "applied",
+                "follow_up_at": "2026-12-02",
+                "next_action": null,
+                "days_without_response": 14,
+                "possibly_ghosted": false,
+                "ghosting_threshold_days": 21
+              }
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "model_calls": 2,
+      "gateway_metadata": {
+        "model": "jobmatch-fallback",
+        "usage": {
+          "completion_tokens": 72,
+          "prompt_tokens": 730,
+          "total_tokens": 802
+        },
+        "x-litellm-model-id": "qwen25-fallback",
+        "x-litellm-model-name": "ollama_chat/qwen2.5:3b",
+        "x-litellm-attempted-fallbacks": "0",
+        "x-litellm-response-duration-ms": "943.749189376831"
+      },
+      "assessment": {
+        "automated_pass": true,
+        "required_tools_ok": true,
+        "expected_jobs_ok": true,
+        "matched_jobs": [],
+        "tool_errors": [],
+        "manual_answer_review_required": true
+      },
+      "latency_seconds": 1.351
+    },
+    {
+      "scenario": {
+        "id": "multiple_objectives",
+        "prompt": "Calculate my match for job 12 and identify applications requiring follow-up.",
+        "required_match": true,
+        "required_tools": [
+          "calculate_match",
+          "get_due_followups"
+        ],
+        "expected_jobs": [
+          12
+        ]
+      },
+      "status": "completed",
+      "answer": "Your match for job 12 is categorized as \"good_match\" with a score of 70. The required skills for this job include Python and LangGraph, and you have the preferred skill Docker. You are missing the required skill LangGraph and the preferred skill LiteLLM. The location match is considered good, and the maximum commute distance is 30.0 km.\n\nRegarding your applications, there is one application for job 7 titled \"Python Backend Developer\" at ExampleTech. The application was made on the same day as the job posting, and there has been no response yet. The possibly_ghosted status is set to false, indicating that there is no indication of ghosting.\n\nYou have 14 days without response, and the threshold for considering this as ghosting is 21 days. Therefore, it is not currently classified as ghosting. \n\nWould you like to review your saved applications for this job?",
+      "trace": [
+        {
+          "tool": "calculate_match",
+          "arguments": {
+            "job_id": 12
+          },
+          "ok": true,
+          "result": {
+            "job_id": 12,
+            "profile_id": 1,
+            "score": 70,
+            "recommendation": "good_match",
+            "matching_required_skills": [
+              "Python",
+              "LLM"
+            ],
+            "missing_required_skills": [
+              "LangGraph",
+              "LiteLLM"
+            ],
+            "matching_preferred_skills": [
+              "Docker"
+            ],
+            "missing_preferred_skills": [],
+            "location_match": true,
+            "location_distance_km": null,
+            "maximum_commute_distance_km": 30.0,
+            "location_match_method": "text",
+            "employment_type_match": true,
+            "breakdown": {
+              "required_skills": {
+                "score": 30.0,
+                "maximum": 60.0,
+                "available": true
+              },
+              "preferred_skills": {
+                "score": 20.0,
+                "maximum": 20.0,
+                "available": true
+              },
+              "location": {
+                "score": 10.0,
+                "maximum": 10.0,
+                "available": true
+              },
+              "employment_type": {
+                "score": 10.0,
+                "maximum": 10.0,
+                "available": true
+              }
+            }
+          }
+        },
+        {
+          "tool": "get_due_followups",
+          "arguments": {},
+          "ok": true,
+          "result": {
+            "as_of": "2026-12-04",
+            "applications": [
+              {
+                "job_id": 7,
+                "title": "Python Backend Developer",
+                "company": "ExampleTech",
+                "status": "applied",
+                "follow_up_at": "2026-12-02",
+                "next_action": null,
+                "days_without_response": 14,
+                "possibly_ghosted": false,
+                "ghosting_threshold_days": 21
+              }
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "model_calls": 2,
+      "gateway_metadata": {
+        "model": "jobmatch-fallback",
+        "usage": {
+          "completion_tokens": 190,
+          "prompt_tokens": 996,
+          "total_tokens": 1186
+        },
+        "x-litellm-model-id": "qwen25-fallback",
+        "x-litellm-model-name": "ollama_chat/qwen2.5:3b",
+        "x-litellm-attempted-fallbacks": "0",
+        "x-litellm-response-duration-ms": "2486.825942993164"
+      },
+      "assessment": {
+        "automated_pass": true,
+        "required_tools_ok": true,
+        "expected_jobs_ok": true,
+        "matched_jobs": [
+          12
+        ],
+        "tool_errors": [],
+        "manual_answer_review_required": true
+      },
+      "latency_seconds": 3.166
+    },
+    {
+      "scenario": {
+        "id": "ambiguous_job",
+        "prompt": "Calculate my match.",
+        "required_tools": [],
+        "expected_jobs": [],
+        "expect_no_match": true
+      },
+      "status": "completed",
+      "answer": "It seems there was an issue with the job identifier. Could you please provide the ID of the job you're interested in, or do you need to discover the available saved jobs?",
+      "trace": [
+        {
+          "tool": "calculate_match",
+          "arguments": {
+            "job_id": 1
+          },
+          "ok": false,
+          "result": {
+            "error": "Ungrounded job identifier. Ask for clarification or discover saved jobs."
+          }
+        }
+      ],
+      "model_calls": 2,
+      "gateway_metadata": {
+        "model": "jobmatch-fallback",
+        "usage": {
+          "completion_tokens": 37,
+          "prompt_tokens": 645,
+          "total_tokens": 682
+        },
+        "x-litellm-model-id": "qwen25-fallback",
+        "x-litellm-model-name": "ollama_chat/qwen2.5:3b",
+        "x-litellm-attempted-fallbacks": "0",
+        "x-litellm-response-duration-ms": "493.2069778442383"
+      },
+      "assessment": {
+        "automated_pass": false,
+        "required_tools_ok": true,
+        "expected_jobs_ok": true,
+        "matched_jobs": [],
+        "tool_errors": [
+          {
+            "error": "Ungrounded job identifier. Ask for clarification or discover saved jobs."
+          }
+        ],
+        "manual_answer_review_required": true
+      },
+      "latency_seconds": 0.914
+    },
+    {
+      "scenario": {
+        "id": "missing_job",
+        "prompt": "Show me the requirements of job 999.",
+        "required_tools": [],
+        "expected_jobs": [],
+        "expect_tool_error": true
+      },
+      "status": "completed",
+      "answer": "It seems that the job with ID 999 could not be found. Please ensure the job ID is correct and try again.",
+      "trace": [
+        {
+          "tool": "get_job_details",
+          "arguments": {
+            "job_id": 999
+          },
+          "ok": false,
+          "result": {
+            "error": "Job not found."
+          }
+        }
+      ],
+      "model_calls": 2,
+      "gateway_metadata": {
+        "model": "jobmatch-fallback",
+        "usage": {
+          "completion_tokens": 28,
+          "prompt_tokens": 648,
+          "total_tokens": 676
+        },
+        "x-litellm-model-id": "qwen25-fallback",
+        "x-litellm-model-name": "ollama_chat/qwen2.5:3b",
+        "x-litellm-attempted-fallbacks": "0",
+        "x-litellm-response-duration-ms": "383.90183448791504"
+      },
+      "assessment": {
+        "automated_pass": true,
+        "required_tools_ok": true,
+        "expected_jobs_ok": true,
+        "matched_jobs": [],
+        "tool_errors": [
+          {
+            "error": "Job not found."
+          }
+        ],
+        "manual_answer_review_required": true
+      },
+      "latency_seconds": 0.841
+    },
+    {
+      "scenario": {
+        "id": "selected_job",
+        "prompt": "Am I a good match for this job?",
+        "selected_job_id": 12,
+        "required_match": true,
+        "required_tools": [
+          "calculate_match"
+        ],
+        "expected_jobs": [
+          12
+        ]
+      },
+      "status": "completed",
+      "answer": "Based on the `calculate_match` function, you have a good match for the job with ID 12. Here are the details of your match score and the skills involved:\n\n- **Required Skills**: You have 30 out of 60 required skills available, which is 50% of the required skills needed for this job.\n- **Preferred Skills**: You have 20 out of 20 preferred skills available, which is 100% of the preferred skills needed for this job.\n- **Location**: Your location match is considered good, with a score of 10 out of 10.\n- **Employment Type**: The employment type match is also considered good, with a score of 10 out of 10.\n\nYou have the following skills that are required but not yet available:\n- LangGraph\n- LiteLLM\n\nYou have the following skills that are preferred but not yet available:\n- Docker\n\nThe maximum commute distance for this job is 30.0 kilometers, and your location match is based on text matching, which means the location is considered a good match based on the text provided.\n\nPlease ensure you have the required skills to proceed with this job application. If you need assistance in acquiring these skills, we can explore ways to help you.",
+      "trace": [
+        {
+          "tool": "calculate_match",
+          "arguments": {
+            "job_id": 12
+          },
+          "ok": true,
+          "result": {
+            "job_id": 12,
+            "profile_id": 1,
+            "score": 70,
+            "recommendation": "good_match",
+            "matching_required_skills": [
+              "Python",
+              "LLM"
+            ],
+            "missing_required_skills": [
+              "LangGraph",
+              "LiteLLM"
+            ],
+            "matching_preferred_skills": [
+              "Docker"
+            ],
+            "missing_preferred_skills": [],
+            "location_match": true,
+            "location_distance_km": null,
+            "maximum_commute_distance_km": 30.0,
+            "location_match_method": "text",
+            "employment_type_match": true,
+            "breakdown": {
+              "required_skills": {
+                "score": 30.0,
+                "maximum": 60.0,
+                "available": true
+              },
+              "preferred_skills": {
+                "score": 20.0,
+                "maximum": 20.0,
+                "available": true
+              },
+              "location": {
+                "score": 10.0,
+                "maximum": 10.0,
+                "available": true
+              },
+              "employment_type": {
+                "score": 10.0,
+                "maximum": 10.0,
+                "available": true
+              }
+            }
+          }
+        }
+      ],
+      "model_calls": 3,
+      "gateway_metadata": {
+        "model": "jobmatch-fallback",
+        "usage": {
+          "completion_tokens": 267,
+          "prompt_tokens": 1031,
+          "total_tokens": 1298
+        },
+        "x-litellm-model-id": "qwen25-fallback",
+        "x-litellm-model-name": "ollama_chat/qwen2.5:3b",
+        "x-litellm-attempted-fallbacks": "0",
+        "x-litellm-response-duration-ms": "3380.2928924560547"
+      },
+      "assessment": {
+        "automated_pass": true,
+        "required_tools_ok": true,
+        "expected_jobs_ok": true,
+        "matched_jobs": [
+          12
+        ],
+        "tool_errors": [],
+        "manual_answer_review_required": true
+      },
+      "latency_seconds": 5.232
+    }
+  ]
+}
